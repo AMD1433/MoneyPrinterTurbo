@@ -2825,7 +2825,8 @@ def _openai_compatible_tts(
             ensure_file_path_exists(voice_file)
 
             response = trace_http_call(
-                "POST", requests.post, url, json=payload, headers=headers, allow_redirects=False, timeout=120)
+                "POST", requests.post, url, json=payload, headers=headers, allow_redirects=False,
+                timeout=float((getattr(config, provider, None) or {}).get("timeout", 120) or 120))
             if 300 <= response.status_code < 400:
                 # Redirecting a speech POST may replay a billed synthesis or
                 # forward its input/credentials. Do not follow or resubmit it.
