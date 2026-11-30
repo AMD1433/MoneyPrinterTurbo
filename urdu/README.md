@@ -43,3 +43,17 @@ python cli.py --video-script "ایک دن یہ سانس رک جائے گی۔ ...
   --bgm-type custom --bgm-file storage/bgm/ambient_pad_calm.mp3 --bgm-volume 0.25 \
   --font-name NotoNastaliqUrdu.ttf --font-size 72 --subtitle-position center
 ```
+
+## Dua Reels (`urdu/dua_reel/`)
+
+`make_dua_reel.py` builds a 9:16 Dua Reel from a JSON file: an Urdu hook, a qari's recitation with the
+Arabic line being recited highlighted in gold, the Urdu translation line by line, a spoken reference, and a
+closing line. Background music plays under the Urdu speech and fades out during the Quran recitation.
+
+```bash
+python urdu/dua_reel/make_dua_reel.py urdu/dua_reel/example_rabbana_atina.json
+```
+
+Recitations per ayah: `https://everyayah.com/data/Alafasy_128kbps/SSSAAA.mp3` (surah and ayah, 3 digits each).
+Urdu lines come from `urdu/urdu_tts_server.py`. Add diacritics where the voice mispronounces a word
+(for example `صَحِیح بُخاری`).
